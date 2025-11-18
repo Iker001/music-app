@@ -1,20 +1,17 @@
 @import "tailwindcss";
 
-/* ===============================
-   VARIABLES BASE
-================================ */
 :root {
-  --background: #121212;        /* Fondo general - gris oscuro suave */
-  --foreground: #ffffff;        /* Texto principal completamente visible */
+  --background: #121212;
+  --foreground: #ffffff;
 
-  --primary-dark: #1e1e1e;      /* Tarjetas, navbar, bloques */
-  --secondary-dark: #252525;    /* Formularios, secciones elevadas */
+  --primary-dark: #1e1e1e;
+  --secondary-dark: #252525;
 
-  --accent-purple: #a78bfa;     /* Lila claro visible */
-  --accent-pink: #ff4fa3;       /* Rosa neón */
+  --accent-purple: #a78bfa;
+  --accent-pink: #ff4fa3;
 
-  --text-light: #e5e5e5;        /* Texto claro */
-  --text-gray: #bbbbbb;         /* Texto secundario */
+  --text-light: #e5e5e5;   
+  --text-gray: #bbbbbb;         
 }
 
 @media (prefers-color-scheme: dark) {
@@ -33,10 +30,6 @@
   }
 }
 
-
-/* ===============================
-   CONFIG THEME (Tailwind)
-================================ */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -54,9 +47,6 @@
   --font-mono: var(--font-geist-mono);
 }
 
-/* ===============================
-   ESTILOS GENERALES
-================================ */
 body {
   background-color: var(--background);
   color: var(--text-light);
@@ -75,9 +65,7 @@ body {
 
 .border-gray-700 { border-color: #3f3f3f; }
 
-/* ===============================
-   NAVBAR (para Contacto)
-================================ */
+/*NAVBAR (para Contacto)*/
 .contact-navbar a,
 .contact-navbar button {
   color: var(--text-light) !important;
@@ -94,9 +82,6 @@ body {
   fill: var(--text-light) !important;
 }
 
-/* ===============================
-   CONTACT PAGE ESTILO ESPECIAL
-================================ */
 .contact-header,
 .contact-header h1,
 .contact-header p,
@@ -115,7 +100,6 @@ body {
   border: 1px solid #2a2a2a;
 }
 
-/* Inputs y textarea */
 .contact-form-container input,
 .contact-form-container textarea {
   background-color: var(--primary-dark);
@@ -146,9 +130,6 @@ body {
   opacity: 0.85;
 }
 
-/* ===============================
-   EFECTOS MUSIC CARD (tu estilo original)
-================================ */
 .music-card-effect {
   position: relative;
   overflow: hidden;
@@ -179,7 +160,6 @@ body {
   100% { opacity: 0; transform: scale(1.5); filter: blur(15px); }
 }
 
-/* vibración */
 .music-card-effect:hover img {
   animation: subtleVibrate 0.3s ease-in-out infinite alternate;
 }
