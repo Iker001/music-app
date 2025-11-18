@@ -11,21 +11,21 @@ const Home: React.FC = () => {
     {
       title: 'Melodías del Amanecer',
       artist: 'Aura Sonora',
-      imageUrl: '/images/album1.jpg', // Asegúrate de tener estas imágenes en tu carpeta public/images
+      imageUrl: '/images/img001.1.webp', // Asegúrate de tener estas imágenes en tu carpeta public/images
       releaseDate: '2024-06-15',
       link: '#',
     },
     {
       title: 'Ritmos Nocturnos',
       artist: 'DJ Beatmaster',
-      imageUrl: '/images/album2.jpg',
+      imageUrl: '/images/img001.2.jpg',
       releaseDate: '2024-07-01',
       link: '#',
     },
     {
       title: 'Armonía Eterna',
       artist: 'Luna Creciente',
-      imageUrl: '/images/album3.jpg',
+      imageUrl: '/images/img001.3.jpg',
       releaseDate: '2024-07-10',
       link: '#',
     },

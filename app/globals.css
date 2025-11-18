@@ -1,67 +1,157 @@
 @import "tailwindcss";
 
- :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --primary-dark: #1a1a1a;
-  --secondary-dark: #fff;
-  --accent-purple: #795db9;
-  --accent-pink: #ee2f8e;
-  --text-light: #171819;
-  --text-gray: #0c0c0c;
-}
+/* ===============================
+   VARIABLES BASE
+================================ */
+:root {
+  --background: #121212;        /* Fondo general - gris oscuro suave */
+  --foreground: #ffffff;        /* Texto principal completamente visible */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --color-accent-purple: var(--accent-purple);
-  --color-primary-dark: var(--primary-dark);
-  --color-secondary-dark: var(--secondary-dark);
-  --color-accent-pink: var(--accent-pink);
-  --color-text-light: var(--text-light);
-  --color-text-gray: var(--text-gray);
+  --primary-dark: #1e1e1e;      /* Tarjetas, navbar, bloques */
+  --secondary-dark: #252525;    /* Formularios, secciones elevadas */
+
+  --accent-purple: #a78bfa;     /* Lila claro visible */
+  --accent-pink: #ff4fa3;       /* Rosa neón */
+
+  --text-light: #e5e5e5;        /* Texto claro */
+  --text-gray: #bbbbbb;         /* Texto secundario */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-    --accent-purple: #c4b3eb;
-    --primary-dark: #fff;
-    --secondary-dark: #1a1a1a;
-    --accent-pink: #e071a8;
-    --text-light: #f3f4f6;
-    --text-gray: #d1d5db;
+    --background: #121212;
+    --foreground: #ffffff;
 
+    --primary-dark: #1e1e1e;
+    --secondary-dark: #2c2c2c;
+
+    --accent-purple: #c4b5fd;
+    --accent-pink: #ff5ea8;
+
+    --text-light: #f2f2f2;
+    --text-gray: #c8c8c8;
   }
 }
 
+
+/* ===============================
+   CONFIG THEME (Tailwind)
+================================ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-primary-dark: var(--primary-dark);
+  --color-secondary-dark: var(--secondary-dark);
+
+  --color-accent-purple: var(--accent-purple);
+  --color-accent-pink: var(--accent-pink);
+
+  --color-text-light: var(--text-light);
+  --color-text-gray: var(--text-gray);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ===============================
+   ESTILOS GENERALES
+================================ */
 body {
-  background-color: var(--color-primary-dark);
-  color: var(--color-text-light);
-  font-family: Arial, Helvetica, sans-serif; 
-} 
+  background-color: var(--background);
+  color: var(--text-light);
+  font-family: Arial, Helvetica, sans-serif;
+}
 
-/* Extender colores con las variables CSS */
-  .bg-primary-dark { background-color: var(--color-primary-dark); }
-  .bg-secondary-dark { background-color: var(--color-secondary-dark); }
-  .bg-accent-purple { background-color: var(--color-accent-purple); }
-  .bg-accent-pink { background-color: var(--color-accent-pink); }
+.bg-primary-dark { background-color: var(--primary-dark); }
+.bg-secondary-dark { background-color: var(--secondary-dark); }
+.bg-accent-purple { background-color: var(--accent-purple); }
+.bg-accent-pink { background-color: var(--accent-pink); }
 
-  .text-text-light { color: var(--text-light); }
-  .text-text-gray { color: var(--color-text-gray); }
-  .text-accent-purple { color: var(--color-accent-purple); }
-  .text-accent-pink { color: var(--color-accent-pink); }
+.text-text-light { color: var(--text-light); }
+.text-text-gray { color: var(--text-gray); }
+.text-accent-purple { color: var(--accent-purple); }
+.text-accent-pink { color: var(--accent-pink); }
 
-  .border-gray-700 { border-color: #374151; } /* Mantén los colores de grises estándar de Tailwind si no los quieres en variables */
+.border-gray-700 { border-color: #3f3f3f; }
 
-/* --- Nuevo Efecto de Onda de Sonido en MusicCard --- */
+/* ===============================
+   NAVBAR (para Contacto)
+================================ */
+.contact-navbar a,
+.contact-navbar button {
+  color: var(--text-light) !important;
+}
 
+.contact-navbar svg {
+  color: var(--text-light) !important;
+}
+
+.contact-navbar svg path,
+.contact-navbar svg line,
+.contact-navbar svg circle {
+  stroke: var(--text-light) !important;
+  fill: var(--text-light) !important;
+}
+
+/* ===============================
+   CONTACT PAGE ESTILO ESPECIAL
+================================ */
+.contact-header,
+.contact-header h1,
+.contact-header p,
+.contact-header a {
+  color: var(--text-light) !important;
+}
+
+/* Contenedor del formulario */
+.contact-form-container {
+  background-color: var(--secondary-dark);
+  padding: 2rem;
+  border-radius: 12px;
+  max-width: 700px;
+  margin: 2rem auto;
+  box-shadow: 0 0 20px rgba(0,0,0,0.4);
+  border: 1px solid #2a2a2a;
+}
+
+/* Inputs y textarea */
+.contact-form-container input,
+.contact-form-container textarea {
+  background-color: var(--primary-dark);
+  color: var(--foreground);
+  border: 1px solid var(--text-gray);
+  padding: 10px;
+  border-radius: 8px;
+  width: 100%;
+}
+
+.contact-form-container input::placeholder,
+.contact-form-container textarea::placeholder {
+  color: var(--text-gray);
+}
+
+/* Botón */
+.contact-form-container button {
+  background-color: var(--accent-purple);
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  width: 100%;
+  transition: 0.2s ease-in-out;
+  font-weight: bold;
+}
+
+.contact-form-container button:hover {
+  opacity: 0.85;
+}
+
+/* ===============================
+   EFECTOS MUSIC CARD (tu estilo original)
+================================ */
 .music-card-effect {
   position: relative;
-  overflow: hidden; /* Asegura que las ondas no se salgan del borde */
+  overflow: hidden;
 }
 
 .music-card-effect .music-wave-overlay {
@@ -70,48 +160,31 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  background: radial-gradient(circle at center, rgba(87, 39, 198, 0.4) 0%, transparent 90%); /* Un gradiente radial inicial */
+  background: radial-gradient(circle at center, rgba(87, 39, 198, 0.4) 0%, transparent 90%);
   opacity: 0;
   transform: scale(0);
   transition: opacity 0.4s ease-out, transform 0.4s ease-out;
-  pointer-events: none; /* Asegura que el overlay no bloquee interacciones */
+  pointer-events: none;
 }
 
 .music-card-effect:hover .music-wave-overlay {
   opacity: 1;
   transform: scale(1);
-  animation: soundWaveEffect 1s ease-out forwards; /* La animación real */
+  animation: soundWaveEffect 1s ease-out forwards;
 }
 
-/* Animación de la onda */
 @keyframes soundWaveEffect {
-  0% {
-    opacity: 0;
-    transform: scale(0.5);
-    filter: blur(10px);
-  }
-  50% {
-    opacity: 0.7;
-    transform: scale(1.1);
-    filter: blur(5px);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.5);
-    filter: blur(15px); /* Se difumina al final */
-  }
+  0% { opacity: 0; transform: scale(0.5); filter: blur(10px); }
+  50% { opacity: 0.7; transform: scale(1.1); filter: blur(5px); }
+  100% { opacity: 0; transform: scale(1.5); filter: blur(15px); }
 }
 
-/* Opcional: efecto de "vibración" sutil en la imagen */
+/* vibración */
 .music-card-effect:hover img {
-  animation: subtleVibrate 0.3s ease-in-out infinite alternate; /* Animación de vibración sutil */
+  animation: subtleVibrate 0.3s ease-in-out infinite alternate;
 }
 
 @keyframes subtleVibrate {
-  from {
-    transform: translateX(-1px);
-  }
-  to {
-    transform: translateX(1px);
-  }
+  from { transform: translateX(-1px); }
+  to { transform: translateX(1px); }
 }
